@@ -1,0 +1,6 @@
+{
+  "name": "timbo studio",
+  "description": "Interactive mathematics, physics, and computer science workbench, Tanzanian syllabus notebooks, and AI study studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
