@@ -113,14 +113,15 @@ export default function App() {
         {section === 'projects' && <ProjectsView />}
       </div>
 
-      <footer
-        className="border-t py-4 px-5 pb-24 md:pb-4 text-xs apple-blur"
-        style={{
-          backgroundColor: 'var(--bg-glass)',
-          borderColor: 'var(--border-subtle)',
-          color: 'var(--text-muted)',
-        }}
-      >
+      {section !== 'ai' && (
+        <footer
+          className="border-t py-4 px-5 pb-24 md:pb-4 text-xs apple-blur"
+          style={{
+            backgroundColor: 'var(--bg-glass)',
+            borderColor: 'var(--border-subtle)',
+            color: 'var(--text-muted)',
+          }}
+        >
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2">
             <TimboLogo size={20} />
@@ -155,7 +156,8 @@ export default function App() {
             </a>
           </div>
         </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }

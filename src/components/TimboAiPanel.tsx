@@ -10,6 +10,7 @@ interface TimboAiPanelProps {
   toolStateSummary: string;
   activeSection?: string;
   compactHeader?: boolean;
+  fullscreen?: boolean;
 }
 
 const INITIAL_MESSAGE: ChatMessage = {
@@ -23,6 +24,7 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
   toolStateSummary,
   activeSection = 'Studio',
   compactHeader = false,
+  fullscreen = false,
 }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
@@ -83,25 +85,55 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
     }
   };
 
+  // In fullscreen mode the chat background fills the viewport while the
+  // conversation stays in a comfortable reading column.
+  const barInner = fullscreen
+    ? 'w-full max-w-[880px] mx-auto px-4 sm:px-6'
+    : '';
+  const threadInner = fullscreen
+    ? 'w-full max-w-[880px] mx-auto p-4 sm:p-5 space-y-3'
+    : 'p-3.5 space-y-2.5';
+
   return (
     <aside
       aria-label="timbo ai assistant"
-      className="flex flex-col h-full rounded-2xl apple-surface overflow-hidden"
+      className={`flex flex-col h-full w-full overflow-hidden ${
+        fullscreen ? '' : 'rounded-2xl apple-surface'
+      }`}
+      style={
+        fullscreen ? { backgroundColor: 'var(--bg-base)' } : undefined
+      }
     >
       {!compactHeader && (
         <div
-          className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2"
+          className="border-b"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <div className="flex items-center gap-2 min-w-0">
-            <TimboLogo size={24} />
-            <div className="min-w-0">
-              <h2
-                className="font-display text-[13.5px] font-semibold truncate"
-                style={{ color: 'var(--text-main)' }}
-              >
-                timbo ai
-              </h2>
+          <div
+            className={`${barInner} flex items-center justify-between gap-2 ${
+              fullscreen ? 'py-3' : 'px-3.5 py-2.5'
+            }`}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <TimboLogo size={fullscreen ? 30 : 24} />
+              <div className="min-w-0">
+                <h2
+                  className={`font-display font-semibold truncate ${
+                    fullscreen ? 'text-[16px]' : 'text-[13.5px]'
+                  }`}
+                  style={{ color: 'var(--text-main)' }}
+                >
+                  timbo ai
+                </h2>
+                {fullscreen && (
+                  <p
+                    className="text-[11.5px] leading-tight truncate"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Mathematics, Physics &amp; Computer Science
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -109,93 +141,103 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
 
       <div
         ref={threadContainerRef}
-        className="flex-1 overflow-y-auto p-3.5 space-y-2.5 min-h-[220px]"
+        className="flex-1 overflow-y-auto min-h-[220px]"
       >
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`flex items-end gap-2 ${
-              msg.role === 'user' ? 'justify-end' : 'justify-start'
-            }`}
-          >
-            {msg.role === 'model' && (
-              <TimboLogo size={20} className="mb-0.5" />
-            )}
+        <div className={threadInner}>
+          {messages.map((msg) => (
             <div
-              className="max-w-[85%] rounded-2xl px-3 py-2 text-xs sm:text-[13px] border"
+              key={msg.id}
+              className={`flex items-end gap-2 ${
+                msg.role === 'user' ? 'justify-end' : 'justify-start'
+              }`}
+            >
+              {msg.role === 'model' && (
+                <TimboLogo size={20} className="mb-0.5" />
+              )}
+              <div
+                className={`rounded-2xl px-3 py-2 text-xs sm:text-[13px] border ${
+                  fullscreen ? 'max-w-[92%]' : 'max-w-[85%]'
+                }`}
+                style={{
+                  backgroundColor:
+                    msg.role === 'user'
+                      ? 'var(--color-primary)'
+                      : 'var(--bg-elevated)',
+                  borderColor:
+                    msg.role === 'user'
+                      ? 'var(--color-primary)'
+                      : 'var(--border-subtle)',
+                  color: msg.role === 'user' ? '#FFFFFF' : 'var(--text-main)',
+                }}
+              >
+                {msg.role === 'user' ? (
+                  <p className="whitespace-pre-wrap">{msg.text}</p>
+                ) : (
+                  <RichMathText content={msg.text} />
+                )}
+              </div>
+            </div>
+          ))}
+
+          {loading && (
+            <div
+              className="text-xs font-mono px-1"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              Thinking...
+            </div>
+          )}
+
+          {errorMsg && (
+            <div
+              role="alert"
+              className="p-2.5 rounded-xl border text-xs"
               style={{
-                backgroundColor:
-                  msg.role === 'user'
-                    ? 'var(--color-primary)'
-                    : 'var(--bg-elevated)',
-                borderColor:
-                  msg.role === 'user'
-                    ? 'var(--color-primary)'
-                    : 'var(--border-subtle)',
-                color: msg.role === 'user' ? '#FFFFFF' : 'var(--text-main)',
+                backgroundColor: 'var(--color-cta-soft)',
+                borderColor: 'var(--color-cta)',
+                color: 'var(--color-cta)',
               }}
             >
-              {msg.role === 'user' ? (
-                <p className="whitespace-pre-wrap">{msg.text}</p>
-              ) : (
-                <RichMathText content={msg.text} />
-              )}
+              {errorMsg}
             </div>
-          </div>
-        ))}
-
-        {loading && (
-          <div
-            className="text-xs font-mono px-1"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Thinking...
-          </div>
-        )}
-
-        {errorMsg && (
-          <div
-            role="alert"
-            className="p-2.5 rounded-xl border text-xs"
-            style={{
-              backgroundColor: 'var(--color-cta-soft)',
-              borderColor: 'var(--color-cta)',
-              color: 'var(--color-cta)',
-            }}
-          >
-            {errorMsg}
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       <div
-        className="px-3 py-2 border-t flex items-center gap-1.5 overflow-x-auto"
+        className="border-t"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        <button
-          type="button"
-          onClick={() =>
-            sendMessage(
-              `Explain the mathematics behind my current ${activeToolName} setup.`
-            )
-          }
-          className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
-          style={{ color: 'var(--text-main)' }}
+        <div
+          className={`${barInner} flex items-center gap-1.5 overflow-x-auto ${
+            fullscreen ? 'py-2.5' : 'px-3 py-2'
+          }`}
         >
-          Explain Bench
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            sendMessage(
-              `Give me a practice problem related to ${activeToolName}.`
-            )
-          }
-          className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
-          style={{ color: 'var(--text-main)' }}
-        >
-          Practice Problem
-        </button>
+          <button
+            type="button"
+            onClick={() =>
+              sendMessage(
+                `Explain the mathematics behind my current ${activeToolName} setup.`
+              )
+            }
+            className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
+            style={{ color: 'var(--text-main)' }}
+          >
+            Explain Bench
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              sendMessage(
+                `Give me a practice problem related to ${activeToolName}.`
+              )
+            }
+            className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
+            style={{ color: 'var(--text-main)' }}
+          >
+            Practice Problem
+          </button>
+        </div>
       </div>
 
       <form
@@ -203,30 +245,38 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
           e.preventDefault();
           sendMessage();
         }}
-        className="p-2.5 border-t flex items-center gap-2"
+        className="border-t"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        <input
-          type="text"
-          aria-label="Message timbo ai"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask timbo ai..."
-          className="flex-1 min-w-0 px-3 py-2 text-xs sm:text-[13px] rounded-xl border"
-          style={{
-            backgroundColor: 'var(--bg-base)',
-            borderColor: 'var(--border-subtle)',
-            color: 'var(--text-main)',
-          }}
-        />
-        <button
-          type="submit"
-          aria-label="Send message to timbo ai"
-          disabled={loading || !input.trim()}
-          className="apple-cta p-2 rounded-xl disabled:opacity-45 shrink-0 min-h-[36px] min-w-[36px] inline-flex items-center justify-center"
+        <div
+          className={`${barInner} flex items-center gap-2 ${
+            fullscreen ? 'py-3' : 'p-2.5'
+          }`}
         >
-          <Send className="w-4 h-4" />
-        </button>
+          <input
+            type="text"
+            aria-label="Message timbo ai"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask timbo ai..."
+            className={`flex-1 min-w-0 px-3 rounded-xl border text-xs sm:text-[13px] ${
+              fullscreen ? 'py-2.5' : 'py-2'
+            }`}
+            style={{
+              backgroundColor: 'var(--bg-base)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-main)',
+            }}
+          />
+          <button
+            type="submit"
+            aria-label="Send message to timbo ai"
+            disabled={loading || !input.trim()}
+            className="apple-cta p-2 rounded-xl disabled:opacity-45 shrink-0 min-h-[36px] min-w-[36px] inline-flex items-center justify-center"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </div>
       </form>
     </aside>
   );
