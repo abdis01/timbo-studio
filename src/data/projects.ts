@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
         kind: 'apk',
         label: 'Download APK',
         url: 'https://github.com/abdis01/timbo-note/releases/download/latest/timbo-note-debug.apk',
-        note: 'Android 8.0+ · debug build · 23 MB',
+        note: 'Android 8.0+ · debug build',
       },
       {
         kind: 'github',
