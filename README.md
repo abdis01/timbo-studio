@@ -6,8 +6,8 @@ simulations, Tanzanian syllabus notebooks, and timbo ai in one place.
 - **Learn** — Tanzanian syllabus topics with worked examples and Python lessons.
 - **Studio** — 14 tools: calculus, plotting, surfaces, set logic, physics labs,
   circuits, wave optics, logic gates, SQL, graph theory, sorting and a code lab.
-- **timbo ai** — a tutor that can see the tool you are using and help with the
-  equation, simulation or code in front of you.
+- **timbo ai** — a general assistant for writing, code, planning and everyday
+  questions, with STEM depth when you need it.
 - **Projects** — downloadable apps and links to their source.
 
 ## Live site

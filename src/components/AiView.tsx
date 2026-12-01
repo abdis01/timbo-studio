@@ -7,7 +7,7 @@ export const AiView: React.FC = () => {
       <TimboAiPanel
         fullscreen
         activeSection="timbo ai"
-        activeToolName="the study bench"
+        activeToolName=""
         toolStateSummary=""
       />
     </main>

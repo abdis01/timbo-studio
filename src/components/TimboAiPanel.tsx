@@ -16,7 +16,7 @@ interface TimboAiPanelProps {
 const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'model',
-  text: 'Ask about the equation, simulation, or code on your bench. I can derive formulas, debug Python or C++, or explain syllabus topics.',
+  text: 'Ask me anything — explain a concept, improve some writing, debug code, plan something, or work through a problem.',
 };
 
 export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
@@ -94,6 +94,35 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
     ? 'w-full max-w-[880px] mx-auto p-4 sm:p-5 space-y-3'
     : 'p-3.5 space-y-2.5';
 
+  const quickActions = fullscreen
+    ? [
+        {
+          label: 'Explain a concept',
+          prompt:
+            'Explain a concept clearly, in simple terms, with a concrete example.',
+        },
+        {
+          label: 'Help me write',
+          prompt:
+            'Help me write or improve a piece of text. Ask me what it should say and who it is for.',
+        },
+        {
+          label: 'Debug code',
+          prompt:
+            'Help me debug some code. Ask me to paste the code and the error first.',
+        },
+      ]
+    : [
+        {
+          label: 'Explain Bench',
+          prompt: `Explain the mathematics behind my current ${activeToolName} setup.`,
+        },
+        {
+          label: 'Practice Problem',
+          prompt: `Give me a practice problem related to ${activeToolName}.`,
+        },
+      ];
+
   return (
     <aside
       aria-label="timbo ai assistant"
@@ -130,7 +159,7 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
                     className="text-[11.5px] leading-tight truncate"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    Mathematics, Physics &amp; Computer Science
+                    Ask me anything
                   </p>
                 )}
               </div>
@@ -213,30 +242,17 @@ export const TimboAiPanel: React.FC<TimboAiPanelProps> = ({
             fullscreen ? 'py-2.5' : 'px-3 py-2'
           }`}
         >
-          <button
-            type="button"
-            onClick={() =>
-              sendMessage(
-                `Explain the mathematics behind my current ${activeToolName} setup.`
-              )
-            }
-            className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
-            style={{ color: 'var(--text-main)' }}
-          >
-            Explain Bench
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              sendMessage(
-                `Give me a practice problem related to ${activeToolName}.`
-              )
-            }
-            className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
-            style={{ color: 'var(--text-main)' }}
-          >
-            Practice Problem
-          </button>
+          {quickActions.map((action) => (
+            <button
+              key={action.label}
+              type="button"
+              onClick={() => sendMessage(action.prompt)}
+              className="px-2.5 py-1 rounded-xl border apple-subsurface text-[11px] font-medium whitespace-nowrap shrink-0 min-h-[30px]"
+              style={{ color: 'var(--text-main)' }}
+            >
+              {action.label}
+            </button>
+          ))}
         </div>
       </div>
 
