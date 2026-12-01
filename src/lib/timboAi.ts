@@ -81,7 +81,7 @@ async function viaWorker(
     body: JSON.stringify({
       model: AI_MODEL,
       temperature: 0.6,
-      max_tokens: 2048,
+      max_tokens: 4096,
       messages: [
         {
           role: 'system',

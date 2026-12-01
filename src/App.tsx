@@ -114,7 +114,7 @@ export default function App() {
       </div>
 
       <footer
-        className="border-t py-4 px-5 text-xs apple-blur"
+        className="border-t py-4 px-5 pb-24 md:pb-4 text-xs apple-blur"
         style={{
           backgroundColor: 'var(--bg-glass)',
           borderColor: 'var(--border-subtle)',
@@ -145,6 +145,14 @@ export default function App() {
                 {label}
               </button>
             ))}
+            <a
+              href="https://github.com/abdis01/timbo-studio"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:underline"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </footer>
