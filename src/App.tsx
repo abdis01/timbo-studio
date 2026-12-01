@@ -45,6 +45,15 @@ export default function App() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const id = window.location.hash.slice(1);
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const navigateTo = (next: AppSection) => {
     setSection(next);
     window.scrollTo(0, 0);
