@@ -18,9 +18,9 @@ interface StudioViewProps {
 }
 
 const DOMAIN_ORDER: SubjectDomain[] = [
+  'Computer Science',
   'Mathematics',
   'Physics',
-  'Computer Science',
 ];
 
 export const StudioView: React.FC<StudioViewProps> = ({

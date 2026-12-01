@@ -103,6 +103,13 @@ export const STUDIO_TOOLS: StudioToolMeta[] = [
     library: 'Three.js',
   },
   {
+    id: 'code-lab',
+    name: 'Python & C++ Code Lab',
+    domain: 'Computer Science',
+    shortDesc: 'CodeMirror IDE with live Python 3 / C++ runner and variable trace',
+    library: 'CodeMirror 6',
+  },
+  {
     id: 'logic-gates',
     name: 'Logic Gates & Adders',
     domain: 'Computer Science',
@@ -129,13 +136,6 @@ export const STUDIO_TOOLS: StudioToolMeta[] = [
     domain: 'Computer Science',
     shortDesc: 'QuickSort, MergeSort, Insertion, Bubble, Binary & Linear Search',
     library: 'D3.js',
-  },
-  {
-    id: 'code-lab',
-    name: 'Python & C++ Code Lab',
-    domain: 'Computer Science',
-    shortDesc: 'CodeMirror IDE with live Python 3 / C++ runner and variable trace',
-    library: 'CodeMirror 6',
   },
 ];
 

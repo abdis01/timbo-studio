@@ -30,8 +30,8 @@ export default function App() {
   const [activeLevel, setActiveLevel] = useState<CourseLevelFilter>('all');
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [studioPreset, setStudioPreset] = useState<ToolLaunchPreset>({
-    toolId: 'physics-2d',
-    physicsPreset: 'sandbox',
+    toolId: 'code-lab',
+    codeLanguage: 'python',
   });
 
   useEffect(() => {
