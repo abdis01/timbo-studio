@@ -40,7 +40,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ isDark, onNavigate }) => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <main className="w-full pb-20 md:pb-12">
+    <main className="w-full">
       <section
         aria-label="Hero"
         className="relative w-full min-h-[62vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden"
@@ -182,7 +182,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ isDark, onNavigate }) => {
           backgroundColor: 'var(--bg-surface)',
         }}
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-8 pb-24 md:pb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <TimboLogo size={22} />
             <span
