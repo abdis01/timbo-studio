@@ -122,7 +122,7 @@ export default function App() {
         {section === 'projects' && <ProjectsView />}
       </div>
 
-      {section !== 'ai' && (
+      {section !== 'ai' && section !== 'home' && (
         <footer
           className="border-t py-4 px-5 pb-24 md:pb-4 text-xs apple-blur"
           style={{
@@ -134,7 +134,7 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2">
             <TimboLogo size={20} />
-            <span>timbo studio · Mathematics, Physics &amp; Computer Science</span>
+            <span>timbo studio</span>
           </div>
           <div className="flex items-center gap-5">
             {(
